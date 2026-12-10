@@ -3,6 +3,7 @@ package com.campus.client;
 
 import com.campus.client.config.ClientConfig;
 import com.campus.client.core.AppContext;
+import com.campus.client.presentation.Presentation;
 import com.campus.client.presentation.frame.StartupFrame;
 
 import javax.swing.*;
@@ -29,8 +30,8 @@ public class Main {
                                     + exception.getMessage());
                 }
 
-                StartupFrame frame = new StartupFrame(context);
-                frame.setVisible(true);
+                Presentation presentation = new Presentation(context);
+                presentation.start();
             });
 
         } catch (RuntimeException exception) {

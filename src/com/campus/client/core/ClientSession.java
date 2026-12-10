@@ -1,6 +1,8 @@
 package com.campus.client.core;
 
 
+import com.campus.client.model.User;
+
 /**
  * Stores authentication information returned by CampusServer.
  *
@@ -9,39 +11,46 @@ package com.campus.client.core;
 public final class ClientSession {
 
     private String sessionId;
-    private String username;
+    private User user;
 
-    public synchronized void establish(
-            String sessionId, String username) {
-
-        if (sessionId == null || sessionId.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Session ID must not be empty.");
+    public synchronized void establish(String sessionId, User user) {
+        if (sessionId == null || sessionId.isBlank() || user == null) {
+            throw new IllegalArgumentException("A valid server session and user are required.");
         }
-
-        if (username == null || username.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Username must not be empty.");
-        }
-
         this.sessionId = sessionId;
-        this.username = username;
+        this.user = user;
     }
 
     public synchronized boolean isAuthenticated() {
-        return sessionId != null && !sessionId.isBlank();
+        return sessionId != null && !sessionId.isBlank() && user != null;
     }
 
     public synchronized String getSessionId() {
         return sessionId;
     }
 
+    public synchronized User getUser() {
+        return user;
+    }
+
+    public synchronized long getUserId() {
+        return user == null ? -1L : user.getUserId();
+    }
+
     public synchronized String getUsername() {
-        return username;
+        return user == null ? null : user.getUsername();
+    }
+
+    public synchronized void updateUser(User updatedUser) {
+        if (!isAuthenticated() || updatedUser == null
+                || updatedUser.getUserId() != user.getUserId()) {
+            throw new IllegalStateException("The updated profile does not belong to this session.");
+        }
+        user = updatedUser;
     }
 
     public synchronized void clear() {
         sessionId = null;
-        username = null;
+        user = null;
     }
 }
