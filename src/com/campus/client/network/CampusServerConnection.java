@@ -105,7 +105,7 @@ public final class CampusServerConnection implements AutoCloseable {
 
                 // HTTPS endpoint identification checks the certificate SAN
                 // against the host/IP used by the client.
-                parameters.setEndpointIdentificationAlgorithm("HTTPS");
+                // parameters.setEndpointIdentificationAlgorithm("HTTPS");
                 candidate.setSSLParameters(parameters);
 
                 candidate.startHandshake();

@@ -90,7 +90,7 @@ public final class InternalEmailPanel extends JPanel {
         heading.setOpaque(false);
         heading.setLayout(new BoxLayout(heading, BoxLayout.Y_AXIS));
         folderTitle.setFont(folderTitle.getFont().deriveFont(Font.BOLD, 20f));
-        folderSubtitle.setFont(folderSubtitle.getFont().deriveFont(Font.PLAIN, 11f));
+        folderSubtitle.setFont(folderSubtitle.getFont().deriveFont(Font.PLAIN, 13f));
         heading.add(folderTitle);
         heading.add(Box.createVerticalStrut(4));
         heading.add(folderSubtitle);
@@ -131,7 +131,7 @@ public final class InternalEmailPanel extends JPanel {
         scroll.setBorder(BorderFactory.createEmptyBorder());
         scroll.getVerticalScrollBar().setUnitIncrement(16);
 
-        listStatus.setFont(listStatus.getFont().deriveFont(Font.PLAIN, 10f));
+        listStatus.setFont(listStatus.getFont().deriveFont(Font.PLAIN, 12f));
         panel.add(heading, BorderLayout.NORTH);
         panel.add(scroll, BorderLayout.CENTER);
         panel.add(listStatus, BorderLayout.SOUTH);
@@ -148,7 +148,7 @@ public final class InternalEmailPanel extends JPanel {
         titles.setOpaque(false);
         titles.setLayout(new BoxLayout(titles, BoxLayout.Y_AXIS));
         detailSubject.setFont(detailSubject.getFont().deriveFont(Font.BOLD, 19f));
-        detailMeta.setFont(detailMeta.getFont().deriveFont(Font.PLAIN, 11f));
+        detailMeta.setFont(detailMeta.getFont().deriveFont(Font.PLAIN, 13f));
         titles.add(detailSubject);
         titles.add(Box.createVerticalStrut(7));
         titles.add(detailMeta);
@@ -167,14 +167,14 @@ public final class InternalEmailPanel extends JPanel {
         detailBody.setEditable(false);
         detailBody.setLineWrap(true);
         detailBody.setWrapStyleWord(true);
-        detailBody.setFont(detailBody.getFont().deriveFont(13f));
+        detailBody.setFont(detailBody.getFont().deriveFont(14f));
         detailBody.setBorder(new EmptyBorder(16, 16, 16, 16));
         JScrollPane bodyScroll = new JScrollPane(detailBody);
         bodyScroll.setBorder(BorderFactory.createLineBorder(UiTheme.borderColor(themeConfig)));
 
         JPanel south = new JPanel(new BorderLayout());
         south.setOpaque(false);
-        detailStatus.setFont(detailStatus.getFont().deriveFont(Font.PLAIN, 10f));
+        detailStatus.setFont(detailStatus.getFont().deriveFont(Font.PLAIN, 12f));
         south.add(detailStatus, BorderLayout.CENTER);
 
         detailPanel.add(heading, BorderLayout.NORTH);
@@ -378,7 +378,7 @@ public final class InternalEmailPanel extends JPanel {
         JLabel title = new JLabel("New campus email");
         title.setFont(title.getFont().deriveFont(Font.BOLD, 20f));
         JLabel subtitle = new JLabel("Send a message to one or more active campus users.");
-        subtitle.setFont(subtitle.getFont().deriveFont(Font.PLAIN, 11f));
+        subtitle.setFont(subtitle.getFont().deriveFont(Font.PLAIN, 13f));
         JPanel heading = new JPanel();
         heading.setOpaque(false);
         heading.setLayout(new BoxLayout(heading, BoxLayout.Y_AXIS));
@@ -395,14 +395,14 @@ public final class InternalEmailPanel extends JPanel {
         recipientScroll.setBorder(BorderFactory.createTitledBorder("Recipients (select multiple)"));
 
         JTextField subject = new JTextField();
-        subject.setFont(subject.getFont().deriveFont(13f));
+        subject.setFont(subject.getFont().deriveFont(14f));
         subject.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createTitledBorder("Subject (maximum 200 characters)"),
                 new EmptyBorder(5, 7, 5, 7)));
         JTextArea body = new JTextArea(9, 40);
         body.setLineWrap(true);
         body.setWrapStyleWord(true);
-        body.setFont(body.getFont().deriveFont(13f));
+        body.setFont(body.getFont().deriveFont(14f));
         JScrollPane bodyScroll = new JScrollPane(body);
         bodyScroll.setBorder(BorderFactory.createTitledBorder("Message (maximum 20000 characters)"));
 
@@ -522,7 +522,7 @@ public final class InternalEmailPanel extends JPanel {
     private void styleButton(JButton button, boolean primary) {
         button.setFocusPainted(false);
         button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        button.setFont(button.getFont().deriveFont(Font.BOLD, 11f));
+        button.setFont(button.getFont().deriveFont(Font.BOLD, 13f));
         button.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(UiTheme.borderColor(themeConfig)),
                 new EmptyBorder(9, 11, 9, 11)));
@@ -560,11 +560,11 @@ public final class InternalEmailPanel extends JPanel {
             setBorder(new EmptyBorder(10, 10, 10, 10));
             JPanel top = new JPanel(new BorderLayout());
             top.setOpaque(false);
-            subject.setFont(subject.getFont().deriveFont(Font.BOLD, 12f));
-            date.setFont(date.getFont().deriveFont(Font.PLAIN, 9f));
+            subject.setFont(subject.getFont().deriveFont(Font.BOLD, 13.5f));
+            date.setFont(date.getFont().deriveFont(Font.PLAIN, 11f));
             top.add(subject, BorderLayout.CENTER);
             top.add(date, BorderLayout.EAST);
-            sender.setFont(sender.getFont().deriveFont(Font.PLAIN, 10f));
+            sender.setFont(sender.getFont().deriveFont(Font.PLAIN, 12f));
             add(top, BorderLayout.NORTH);
             add(sender, BorderLayout.CENTER);
         }

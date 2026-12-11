@@ -71,25 +71,25 @@ public final class GroupDiscussionsPanel extends JPanel {
         }});
         JScrollPane listScroll=new JScrollPane(groupList); listScroll.setBorder(BorderFactory.createEmptyBorder());
         left.add(top,BorderLayout.NORTH); left.add(listScroll,BorderLayout.CENTER);
-        listStatus.setFont(listStatus.getFont().deriveFont(10f)); left.add(listStatus,BorderLayout.SOUTH);
+        listStatus.setFont(listStatus.getFont().deriveFont(12f)); left.add(listStatus,BorderLayout.SOUTH);
 
         JPanel right=new JPanel(new BorderLayout(0,12)); right.setBorder(new EmptyBorder(16,18,16,18));
         JPanel header=new JPanel(new BorderLayout(10,0)); header.setOpaque(false);
         JPanel chatHeading=new JPanel(); chatHeading.setOpaque(false); chatHeading.setLayout(new BoxLayout(chatHeading,BoxLayout.Y_AXIS));
-        title.setFont(title.getFont().deriveFont(Font.BOLD,17f)); subtitle.setFont(subtitle.getFont().deriveFont(11f));
+        title.setFont(title.getFont().deriveFont(Font.BOLD,17f)); subtitle.setFont(subtitle.getFont().deriveFont(12.5f));
         chatHeading.add(title); chatHeading.add(Box.createVerticalStrut(4)); chatHeading.add(subtitle);
         style(loadOlder,false); loadOlder.setEnabled(false);
         loadOlder.addActionListener(e->loadOlderMessages());
         header.add(chatHeading,BorderLayout.CENTER); header.add(loadOlder,BorderLayout.EAST);
         messages.setLayout(new BoxLayout(messages,BoxLayout.Y_AXIS)); messages.setBorder(new EmptyBorder(12,12,12,12));
         messageScroll.setBorder(BorderFactory.createEmptyBorder()); messageScroll.getVerticalScrollBar().setUnitIncrement(18);
-        composer.setLineWrap(true); composer.setWrapStyleWord(true); composer.setFont(composer.getFont().deriveFont(13f));
+        composer.setLineWrap(true); composer.setWrapStyleWord(true); composer.setFont(composer.getFont().deriveFont(14f));
         composer.setBorder(new EmptyBorder(10,11,10,11)); composer.setEnabled(false); send.setEnabled(false);
         style(send,true); send.setPreferredSize(new Dimension(138,42)); send.addActionListener(e->sendMessage());
         JScrollPane editor=new JScrollPane(composer); editor.setBorder(BorderFactory.createLineBorder(UiTheme.borderColor(theme)));
         JPanel compose=new JPanel(new BorderLayout(9,0)); compose.setOpaque(false); compose.add(editor,BorderLayout.CENTER); compose.add(send,BorderLayout.EAST);
         JPanel south=new JPanel(new BorderLayout(0,6)); south.setOpaque(false);
-        chatStatus.setFont(chatStatus.getFont().deriveFont(10f)); south.add(chatStatus,BorderLayout.NORTH); south.add(compose,BorderLayout.CENTER);
+        chatStatus.setFont(chatStatus.getFont().deriveFont(12f)); south.add(chatStatus,BorderLayout.NORTH); south.add(compose,BorderLayout.CENTER);
         right.add(header,BorderLayout.NORTH); right.add(messageScroll,BorderLayout.CENTER); right.add(south,BorderLayout.SOUTH);
         workspace.add(left,BorderLayout.WEST); workspace.add(right,BorderLayout.CENTER); add(workspace,BorderLayout.CENTER);
     }
@@ -141,9 +141,9 @@ public final class GroupDiscussionsPanel extends JPanel {
             bubble.setBackground(mine?UiTheme.primary(theme):UiTheme.surface(theme));
             bubble.setMaximumSize(new Dimension(680,1000)); bubble.setAlignmentX(mine?Component.RIGHT_ALIGNMENT:Component.LEFT_ALIGNMENT);
             JLabel meta=new JLabel((mine?"You":"User #"+item.senderId())+"  ·  "+format(item.sentAt()));
-            meta.setFont(meta.getFont().deriveFont(Font.BOLD,9f)); meta.setForeground(mine?Color.WHITE:UiTheme.muted(theme));
+            meta.setFont(meta.getFont().deriveFont(Font.BOLD,12.5f)); meta.setForeground(mine?Color.WHITE:UiTheme.muted(theme));
             JTextArea body=new JTextArea(item.content()); body.setEditable(false); body.setLineWrap(true); body.setWrapStyleWord(true);
-            body.setOpaque(false); body.setForeground(mine?Color.WHITE:UiTheme.text(theme)); body.setFont(body.getFont().deriveFont(12f));
+            body.setOpaque(false); body.setForeground(mine?Color.WHITE:UiTheme.text(theme)); body.setFont(body.getFont().deriveFont(14f));
             bubble.add(meta,BorderLayout.NORTH); bubble.add(body,BorderLayout.CENTER);
             JPanel row=new JPanel(new FlowLayout(mine?FlowLayout.RIGHT:FlowLayout.LEFT,0,3)); row.setOpaque(false); row.add(bubble);
             messages.add(row);
@@ -273,7 +273,7 @@ public final class GroupDiscussionsPanel extends JPanel {
     public void refreshTheme(){applyTheme();}
     private void style(JButton b,boolean primary) {
         b.setFocusPainted(false); b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        b.setFont(b.getFont().deriveFont(Font.BOLD,10f)); b.setBorder(new EmptyBorder(9,10,9,10));
+        b.setFont(b.getFont().deriveFont(Font.BOLD,13f)); b.setBorder(new EmptyBorder(9,10,9,10));
         b.setBackground(primary?UiTheme.primary(theme):UiTheme.surface(theme));
         b.setForeground(primary?Color.WHITE:UiTheme.text(theme)); b.setOpaque(true);
     }

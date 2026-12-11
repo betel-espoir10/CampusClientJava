@@ -81,7 +81,7 @@ public class PrivateMessagesPanel extends JPanel {
         JLabel title = new JLabel("Messages");
         title.setFont(title.getFont().deriveFont(Font.BOLD, 20f));
         JLabel subtitle = new JLabel("Your recent conversations");
-        subtitle.setFont(subtitle.getFont().deriveFont(Font.PLAIN, 11f));
+        subtitle.setFont(subtitle.getFont().deriveFont(Font.PLAIN, 13f));
         JPanel titleStack = new JPanel();
         titleStack.setOpaque(false);
         titleStack.setLayout(new BoxLayout(titleStack, BoxLayout.Y_AXIS));
@@ -116,7 +116,7 @@ public class PrivateMessagesPanel extends JPanel {
 
         JPanel south = new JPanel(new BorderLayout());
         south.setOpaque(false);
-        listStatus.setFont(listStatus.getFont().deriveFont(Font.PLAIN, 10f));
+        listStatus.setFont(listStatus.getFont().deriveFont(Font.PLAIN, 12f));
         south.add(listStatus, BorderLayout.CENTER);
 
         panel.add(heading, BorderLayout.NORTH);
@@ -135,7 +135,7 @@ public class PrivateMessagesPanel extends JPanel {
         heading.setOpaque(false);
         heading.setLayout(new BoxLayout(heading, BoxLayout.Y_AXIS));
         chatTitle.setFont(chatTitle.getFont().deriveFont(Font.BOLD, 17f));
-        chatSubtitle.setFont(chatSubtitle.getFont().deriveFont(Font.PLAIN, 11f));
+        chatSubtitle.setFont(chatSubtitle.getFont().deriveFont(Font.PLAIN, 13f));
         heading.add(chatTitle);
         heading.add(Box.createVerticalStrut(4));
         heading.add(chatSubtitle);
@@ -152,7 +152,7 @@ public class PrivateMessagesPanel extends JPanel {
 
         composer.setLineWrap(true);
         composer.setWrapStyleWord(true);
-        composer.setFont(composer.getFont().deriveFont(13f));
+        composer.setFont(composer.getFont().deriveFont(14f));
         composer.setBorder(new EmptyBorder(10, 11, 10, 11));
         composer.setToolTipText("Write a private message (maximum 5000 characters)");
         composerPanel.setOpaque(false);
@@ -166,7 +166,7 @@ public class PrivateMessagesPanel extends JPanel {
 
         JPanel south = new JPanel(new BorderLayout(0, 5));
         south.setOpaque(false);
-        chatStatus.setFont(chatStatus.getFont().deriveFont(Font.PLAIN, 10f));
+        chatStatus.setFont(chatStatus.getFont().deriveFont(Font.PLAIN, 12f));
         south.add(chatStatus, BorderLayout.NORTH);
         south.add(composerPanel, BorderLayout.CENTER);
 
@@ -419,13 +419,13 @@ public class PrivateMessagesPanel extends JPanel {
         text.setEditable(false);
         text.setOpaque(false);
         text.setFocusable(false);
-        text.setFont(text.getFont().deriveFont(13f));
+        text.setFont(text.getFont().deriveFont(14f));
         text.setForeground(outgoing ? Color.WHITE : UiTheme.text(themeConfig));
         text.setColumns(Math.min(48, Math.max(18, Math.min(message.getContent().length(), 48))));
         text.setRows(Math.max(1, (message.getContent().length() + 47) / 48));
         JLabel timestamp = new JLabel(formatDateTime(message.getSentAt())
                 + (outgoing && message.isRead() ? "  ·  Read" : ""));
-        timestamp.setFont(timestamp.getFont().deriveFont(Font.PLAIN, 9f));
+        timestamp.setFont(timestamp.getFont().deriveFont(Font.PLAIN, 11f));
         timestamp.setForeground(outgoing ? new Color(225, 235, 255) : UiTheme.muted(themeConfig));
         bubble.add(text, BorderLayout.CENTER);
         bubble.add(timestamp, BorderLayout.SOUTH);
@@ -448,7 +448,7 @@ public class PrivateMessagesPanel extends JPanel {
     private void styleButton(JButton button, boolean primary) {
         button.setFocusPainted(false);
         button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        button.setFont(button.getFont().deriveFont(Font.BOLD, 11f));
+        button.setFont(button.getFont().deriveFont(Font.BOLD, 13f));
         button.setBorder(new EmptyBorder(10, 10, 10, 10));
         button.setOpaque(true);
         button.setBackground(primary ? UiTheme.primary(themeConfig) : UiTheme.surface(themeConfig));

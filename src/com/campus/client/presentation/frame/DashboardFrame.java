@@ -67,7 +67,6 @@ public final class DashboardFrame extends JFrame {
     private JButton messagesNavButton;
     private JButton groupsNavButton;
     private JButton emailNavButton;
-    private JButton appearanceNavButton;
     private JButton adminNavButton;
     private ProfilePanel profilePanel;
     private AdminPanel adminPanel;
@@ -144,19 +143,19 @@ public final class DashboardFrame extends JFrame {
 
     private JPanel buildSidebar() {
         JPanel panel = new JPanel(new BorderLayout());
-        panel.setPreferredSize(new Dimension(238, 700));
-        panel.setBorder(new EmptyBorder(28, 17, 22, 17));
-        panel.setBackground(new Color(17, 35, 68));
+        panel.setPreferredSize(new Dimension(282, 700));
+        panel.setBorder(new EmptyBorder(30, 18, 24, 18));
+        panel.setBackground(Color.WHITE);
 
         JPanel brand = new JPanel();
         brand.setOpaque(false);
         brand.setLayout(new BoxLayout(brand, BoxLayout.Y_AXIS));
         JLabel brandName = new JLabel("CAMPUSCONNECT");
-        brandName.setForeground(Color.WHITE);
-        brandName.setFont(brandName.getFont().deriveFont(Font.BOLD, 17f));
+        brandName.setForeground(new Color(18, 28, 45));
+        brandName.setFont(brandName.getFont().deriveFont(Font.BOLD, 21f));
         JLabel brandCaption = new JLabel("CAMPUS PORTAL");
-        brandCaption.setForeground(new Color(174, 193, 222));
-        brandCaption.setFont(brandCaption.getFont().deriveFont(Font.BOLD, 9f));
+        brandCaption.setForeground(new Color(75, 87, 104));
+        brandCaption.setFont(brandCaption.getFont().deriveFont(Font.BOLD, 12.5f));
         brand.add(brandName);
         brand.add(Box.createVerticalStrut(5));
         brand.add(brandCaption);
@@ -165,17 +164,16 @@ public final class DashboardFrame extends JFrame {
         navigation.setOpaque(false);
         navigation.setLayout(new BoxLayout(navigation, BoxLayout.Y_AXIS));
         JLabel section = new JLabel("WORKSPACE");
-        section.setForeground(new Color(151, 172, 204));
-        section.setFont(section.getFont().deriveFont(Font.BOLD, 9f));
-        section.setBorder(new EmptyBorder(34, 10, 12, 0));
+        section.setForeground(new Color(82, 94, 112));
+        section.setFont(section.getFont().deriveFont(Font.BOLD, 13.5f));
+        section.setBorder(new EmptyBorder(36, 10, 14, 0));
         section.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         overviewNavButton = createNavButton("▦   Overview", "overview");
-        profileNavButton = createNavButton("◉   My profile", "profile");
+        profileNavButton = createNavButton("◉   My Profile", "profile");
         messagesNavButton = createNavButton("✉   Private messages", "messages");
         groupsNavButton = createNavButton("▣   Group discussions", "groups");
         emailNavButton = createNavButton("✉   Internal email", "email");
-        appearanceNavButton = createNavButton("◐   Appearance", "appearance");
         navigation.add(section);
         navigation.add(overviewNavButton);
         navigation.add(Box.createVerticalStrut(7));
@@ -192,17 +190,16 @@ public final class DashboardFrame extends JFrame {
             navigation.add(adminNavButton);
             navigation.add(Box.createVerticalStrut(7));
         }
-        navigation.add(appearanceNavButton);
 
         JPanel bottom = new JPanel();
         bottom.setOpaque(false);
         bottom.setLayout(new BoxLayout(bottom, BoxLayout.Y_AXIS));
         JLabel secure = new JLabel("●  Secure campus connection");
-        secure.setForeground(new Color(177, 210, 197));
-        secure.setFont(secure.getFont().deriveFont(Font.PLAIN, 10f));
+        secure.setForeground(new Color(28, 112, 78));
+        secure.setFont(secure.getFont().deriveFont(Font.BOLD, 13f));
         JLabel version = new JLabel("CampusConnect  •  Desktop");
-        version.setForeground(new Color(151, 172, 204));
-        version.setFont(version.getFont().deriveFont(Font.PLAIN, 9f));
+        version.setForeground(new Color(75, 87, 104));
+        version.setFont(version.getFont().deriveFont(Font.PLAIN, 12.5f));
         bottom.add(new JSeparator());
         bottom.add(Box.createVerticalStrut(14));
         bottom.add(secure);
@@ -219,18 +216,15 @@ public final class DashboardFrame extends JFrame {
         JButton button = new JButton(text);
         button.setHorizontalAlignment(SwingConstants.LEFT);
         button.setFocusPainted(false);
-        button.setBorder(new EmptyBorder(13, 12, 13, 10));
-        button.setFont(button.getFont().deriveFont(Font.BOLD, 12f));
+        button.setBorder(new EmptyBorder(14, 15, 14, 13));
+        button.setFont(button.getFont().deriveFont(Font.BOLD, 15.5f));
+        button.setOpaque(true);
+        button.setContentAreaFilled(true);
         button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        button.setMaximumSize(new Dimension(Integer.MAX_VALUE, 46));
+        button.setMaximumSize(new Dimension(Integer.MAX_VALUE, 56));
         button.setAlignmentX(Component.LEFT_ALIGNMENT);
         button.addActionListener(event -> {
-            if ("appearance".equals(page)) {
-                themeConfig.toggleTheme();
-                applyTheme();
-            } else {
-                showPage(page);
-            }
+            showPage(page);
         });
         return button;
     }
@@ -325,14 +319,16 @@ public final class DashboardFrame extends JFrame {
         styleNavButton(groupsNavButton, "groups".equals(activePage));
         styleNavButton(emailNavButton, "email".equals(activePage));
         if (adminNavButton != null) styleNavButton(adminNavButton, "admin".equals(activePage));
-        styleNavButton(appearanceNavButton, false);
     }
 
     private void styleNavButton(JButton button, boolean selected) {
         button.setOpaque(true);
-        button.setBackground(selected ? new Color(43, 83, 145) : new Color(17, 35, 68));
-        button.setForeground(selected ? Color.WHITE : new Color(205, 218, 238));
-        button.setBorder(new EmptyBorder(13, 12, 13, 10));
+        button.setBackground(selected ? new Color(225, 238, 255) : Color.WHITE);
+        button.setForeground(new Color(20, 29, 43));
+        button.setFont(button.getFont().deriveFont(Font.BOLD, 15.5f));
+        button.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 4, 0, 0, selected ? new Color(35, 99, 210) : Color.WHITE),
+                new EmptyBorder(14, 12, 14, 12)));
     }
 
     private void buildTopBar() {
@@ -344,9 +340,9 @@ public final class DashboardFrame extends JFrame {
         brandBlock.setLayout(new BoxLayout(brandBlock, BoxLayout.Y_AXIS));
 
         JLabel brand = new JLabel("CAMPUSCONNECT");
-        brand.setFont(brand.getFont().deriveFont(Font.BOLD, 13f));
+        brand.setFont(brand.getFont().deriveFont(Font.BOLD, 15f));
         JLabel brandCaption = new JLabel("CAMPUS COMMUNICATION PORTAL");
-        brandCaption.setFont(brandCaption.getFont().deriveFont(Font.PLAIN, 9f));
+        brandCaption.setFont(brandCaption.getFont().deriveFont(Font.PLAIN, 11.5f));
 
         brandBlock.add(brand);
         brandBlock.add(Box.createVerticalStrut(3));
@@ -384,9 +380,9 @@ public final class DashboardFrame extends JFrame {
         textBlock.setLayout(new BoxLayout(textBlock, BoxLayout.Y_AXIS));
 
         JLabel eyebrow = new JLabel("YOUR CAMPUS SPACE");
-        eyebrow.setFont(eyebrow.getFont().deriveFont(Font.BOLD, 10f));
-        welcomeLabel.setFont(welcomeLabel.getFont().deriveFont(Font.BOLD, 29f));
-        subtitleLabel.setFont(subtitleLabel.getFont().deriveFont(Font.PLAIN, 13f));
+        eyebrow.setFont(eyebrow.getFont().deriveFont(Font.BOLD, 11.5f));
+        welcomeLabel.setFont(welcomeLabel.getFont().deriveFont(Font.BOLD, 31f));
+        subtitleLabel.setFont(subtitleLabel.getFont().deriveFont(Font.PLAIN, 15f));
 
         textBlock.add(eyebrow);
         textBlock.add(Box.createVerticalStrut(8));
@@ -415,9 +411,9 @@ public final class DashboardFrame extends JFrame {
         JPanel heading = new JPanel(new BorderLayout());
         heading.setOpaque(false);
         JLabel title = new JLabel("Account information");
-        title.setFont(title.getFont().deriveFont(Font.BOLD, 19f));
+        title.setFont(title.getFont().deriveFont(Font.BOLD, 21f));
         JLabel description = new JLabel("Your personal details registered with CampusServer.");
-        description.setFont(description.getFont().deriveFont(Font.PLAIN, 11f));
+        description.setFont(description.getFont().deriveFont(Font.PLAIN, 13.5f));
 
         JPanel titleStack = new JPanel();
         titleStack.setOpaque(false);
@@ -446,13 +442,13 @@ public final class DashboardFrame extends JFrame {
         sideCard.setLayout(new BoxLayout(sideCard, BoxLayout.Y_AXIS));
 
         JLabel title = new JLabel("Account summary");
-        title.setFont(title.getFont().deriveFont(Font.BOLD, 18f));
+        title.setFont(title.getFont().deriveFont(Font.BOLD, 20f));
         JLabel roleCaption = new JLabel("YOUR ROLE");
-        roleCaption.setFont(roleCaption.getFont().deriveFont(Font.BOLD, 10f));
+        roleCaption.setFont(roleCaption.getFont().deriveFont(Font.BOLD, 11.5f));
         JLabel memberCaption = new JLabel("MEMBERSHIP");
-        memberCaption.setFont(memberCaption.getFont().deriveFont(Font.BOLD, 10f));
+        memberCaption.setFont(memberCaption.getFont().deriveFont(Font.BOLD, 11.5f));
 
-        roleSummaryValue.setFont(roleSummaryValue.getFont().deriveFont(Font.BOLD, 17f));
+        roleSummaryValue.setFont(roleSummaryValue.getFont().deriveFont(Font.BOLD, 19f));
         memberSummaryValue.setFont(memberSummaryValue.getFont().deriveFont(Font.BOLD, 15f));
 
         JLabel secureTitle = new JLabel("Secure connection");
@@ -460,7 +456,7 @@ public final class DashboardFrame extends JFrame {
         JLabel secureDescription = new JLabel(
                 "<html>Your account information is exchanged with CampusServer " +
                         "through the configured secure connection.</html>");
-        secureDescription.setFont(secureDescription.getFont().deriveFont(Font.PLAIN, 11f));
+        secureDescription.setFont(secureDescription.getFont().deriveFont(Font.PLAIN, 13.5f));
 
         sideCard.add(title);
         sideCard.add(Box.createVerticalStrut(22));
@@ -485,10 +481,10 @@ public final class DashboardFrame extends JFrame {
     private void buildFooter() {
         footer = new JPanel(new BorderLayout(10, 0));
         footer.setOpaque(false);
-        statusLabel.setFont(statusLabel.getFont().deriveFont(Font.PLAIN, 11f));
+        statusLabel.setFont(statusLabel.getFont().deriveFont(Font.PLAIN, 12.5f));
         footer.add(statusLabel, BorderLayout.WEST);
         JLabel footerNote = new JLabel("CampusConnect  •  Powered by CampusServer");
-        footerNote.setFont(footerNote.getFont().deriveFont(Font.PLAIN, 10f));
+        footerNote.setFont(footerNote.getFont().deriveFont(Font.PLAIN, 11.5f));
         footer.add(footerNote, BorderLayout.EAST);
     }
 
@@ -503,10 +499,10 @@ public final class DashboardFrame extends JFrame {
         labelConstraints.gridx = 0;
         labelConstraints.gridy = row;
         labelConstraints.anchor = GridBagConstraints.NORTHWEST;
-        labelConstraints.insets = new Insets(10, 0, 10, 18);
+        labelConstraints.insets = new Insets(13, 0, 13, 22);
         labelConstraints.weightx = 0;
         JLabel label = new JLabel(caption);
-        label.setFont(label.getFont().deriveFont(Font.BOLD, 10f));
+        label.setFont(label.getFont().deriveFont(Font.BOLD, 11.5f));
         panel.add(label, labelConstraints);
 
         GridBagConstraints valueConstraints = new GridBagConstraints();
@@ -514,15 +510,15 @@ public final class DashboardFrame extends JFrame {
         valueConstraints.gridy = row;
         valueConstraints.anchor = GridBagConstraints.WEST;
         valueConstraints.fill = GridBagConstraints.HORIZONTAL;
-        valueConstraints.insets = new Insets(10, 0, 10, 0);
+        valueConstraints.insets = new Insets(13, 0, 13, 0);
         valueConstraints.weightx = 1;
-        value.setFont(value.getFont().deriveFont(Font.PLAIN, 13f));
+        value.setFont(value.getFont().deriveFont(Font.PLAIN, 15f));
         panel.add(value, valueConstraints);
     }
 
     private void styleActionButton(JButton button, boolean primary) {
         button.setFocusPainted(false);
-        button.setFont(button.getFont().deriveFont(Font.BOLD, 11f));
+        button.setFont(button.getFont().deriveFont(Font.BOLD, 12.5f));
         button.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(210, 218, 230)),
                 new EmptyBorder(9, 13, 9, 13)));
@@ -603,7 +599,7 @@ public final class DashboardFrame extends JFrame {
         Color accent = UiTheme.primary(themeConfig);
         styleTree(getContentPane(), background, surface, foreground, muted, border, accent);
         if (sidebar != null) {
-            sidebar.setBackground(new Color(17, 35, 68));
+            sidebar.setBackground(Color.WHITE);
             styleSidebarTree(sidebar);
             updateNavigationStyles();
         }
@@ -612,22 +608,44 @@ public final class DashboardFrame extends JFrame {
         if (internalEmailPanel != null) internalEmailPanel.applyTheme();
         if (profilePanel != null) profilePanel.applyTheme();
         if (adminPanel != null) adminPanel.applyTheme();
+        applyReadableTypography(pageHost);
         repaint();
+    }
+
+    /** Enforces a readable minimum typography size consistently across every content panel. */
+    private void applyReadableTypography(Component component) {
+        if (component == null) return;
+        Font font = component.getFont();
+        if (font != null && font.getSize2D() < 13.0f) {
+            component.setFont(font.deriveFont(13.0f));
+        }
+        if (component instanceof JTable table) {
+            table.setFont(table.getFont().deriveFont(13.0f));
+            table.setRowHeight(Math.max(table.getRowHeight(), 32));
+            if (table.getTableHeader() != null) {
+                table.getTableHeader().setFont(table.getTableHeader().getFont().deriveFont(Font.BOLD, 13.0f));
+            }
+        }
+        if (component instanceof Container container) {
+            for (Component child : container.getComponents()) applyReadableTypography(child);
+        }
     }
 
     private void styleSidebarTree(Component component) {
         if (component instanceof JLabel label) {
+            label.setFont(label.getFont().deriveFont(label.getFont().isBold() ? Font.BOLD : Font.PLAIN,
+                    Math.max(label.getFont().getSize2D(), 13f)));
             String text = label.getText();
-            if (text != null && (text.contains("CAMPUSCONNECT"))) {
-                label.setForeground(Color.WHITE);
+            if (text != null && text.contains("CAMPUSCONNECT")) {
+                label.setForeground(new Color(18, 28, 45));
             } else if (text != null && text.contains("Secure campus")) {
-                label.setForeground(new Color(177, 210, 197));
+                label.setForeground(new Color(28, 112, 78));
             } else {
-                label.setForeground(new Color(174, 193, 222));
+                label.setForeground(new Color(55, 66, 82));
             }
         } else if (component instanceof JSeparator separator) {
-            separator.setForeground(new Color(65, 86, 119));
-            separator.setBackground(new Color(65, 86, 119));
+            separator.setForeground(new Color(210, 218, 229));
+            separator.setBackground(new Color(210, 218, 229));
         }
         if (component instanceof Container container) {
             for (Component child : container.getComponents()) {
