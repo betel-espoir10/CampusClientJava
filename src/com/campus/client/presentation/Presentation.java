@@ -3,8 +3,10 @@ package com.campus.client.presentation;
 import com.campus.client.controller.AuthController;
 import com.campus.client.controller.PrivateMessagingController;
 import com.campus.client.controller.GroupDiscussionController;
+import com.campus.client.controller.InternalEmailController;
 import com.campus.client.controller.StudentRegistrationController;
 import com.campus.client.controller.UserController;
+import com.campus.client.controller.AdminController;
 import com.campus.client.core.AppContext;
 import com.campus.client.core.AppState;
 import com.campus.client.model.User;
@@ -14,8 +16,10 @@ import com.campus.client.presentation.frame.DashboardFrame;
 import com.campus.client.presentation.frame.LoginFrame;
 import com.campus.client.presentation.frame.RegistrationFrame;
 import com.campus.client.service.AuthService;
+import com.campus.client.service.AdminService;
 import com.campus.client.service.PrivateMessagingService;
 import com.campus.client.service.GroupDiscussionService;
+import com.campus.client.service.InternalEmailService;
 import com.campus.client.service.StudentRegistrationService;
 import com.campus.client.service.UserService;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -35,8 +39,10 @@ public final class Presentation {
     private final AuthController authController;
     private final StudentRegistrationController registrationController;
     private final UserController userController;
+    private final AdminController adminController;
     private final PrivateMessagingController privateMessagingController;
     private final GroupDiscussionController groupDiscussionController;
+    private final InternalEmailController internalEmailController;
     private final AtomicBoolean shuttingDown = new AtomicBoolean(false);
 
     private LoginFrame loginFrame;
@@ -71,6 +77,12 @@ public final class Presentation {
 
         this.groupDiscussionController = new GroupDiscussionController(
                 new GroupDiscussionService(connection, context, mapper));
+
+        this.internalEmailController = new InternalEmailController(
+                new InternalEmailService(connection, context, mapper));
+
+        this.adminController = new AdminController(
+                new AdminService(connection, context, mapper));
     }
 
     // Opens the login screen immediately and establishes TLS in the background.
@@ -173,6 +185,8 @@ public final class Presentation {
                 authController,
                 privateMessagingController,
                 groupDiscussionController,
+                internalEmailController,
+                adminController,
                 this::onLogoutCompleted,
                 this::shutdown,
                 context.getThemeConfig());

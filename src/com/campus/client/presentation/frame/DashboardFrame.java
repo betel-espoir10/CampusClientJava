@@ -5,7 +5,10 @@ import com.campus.client.config.ThemeConfig;
 import com.campus.client.controller.AuthController;
 import com.campus.client.controller.PrivateMessagingController;
 import com.campus.client.controller.GroupDiscussionController;
+import com.campus.client.controller.InternalEmailController;
 import com.campus.client.controller.UserController;
+import com.campus.client.controller.AdminController;
+import com.campus.client.model.enums.RoleName;
 import com.campus.client.model.User;
 import com.campus.client.presentation.UiTheme;
 
@@ -22,9 +25,11 @@ import java.util.function.BiConsumer;
 public final class DashboardFrame extends JFrame {
 
     private final UserController userController;
+    private final AdminController adminController;
     private final AuthController authController;
     private final PrivateMessagingController privateMessagingController;
     private final GroupDiscussionController groupDiscussionController;
+    private final InternalEmailController internalEmailController;
     private final BiConsumer<Boolean, Throwable> onLogoutCompleted;
     private final Runnable onClose;
     private final ThemeConfig themeConfig;
@@ -61,16 +66,23 @@ public final class DashboardFrame extends JFrame {
     private JButton profileNavButton;
     private JButton messagesNavButton;
     private JButton groupsNavButton;
+    private JButton emailNavButton;
     private JButton appearanceNavButton;
+    private JButton adminNavButton;
+    private ProfilePanel profilePanel;
+    private AdminPanel adminPanel;
     private String activePage = "overview";
     private PrivateMessagesPanel privateMessagesPanel;
     private GroupDiscussionsPanel groupDiscussionsPanel;
+    private InternalEmailPanel internalEmailPanel;
 
     public DashboardFrame(User user,
                           UserController userController,
                           AuthController authController,
                           PrivateMessagingController privateMessagingController,
                           GroupDiscussionController groupDiscussionController,
+                          InternalEmailController internalEmailController,
+                          AdminController adminController,
                           BiConsumer<Boolean, Throwable> onLogoutCompleted,
                           Runnable onClose,
                           ThemeConfig themeConfig) {
@@ -78,6 +90,7 @@ public final class DashboardFrame extends JFrame {
 
         if (user == null || userController == null || authController == null
                 || privateMessagingController == null || groupDiscussionController == null
+                || internalEmailController == null || adminController == null
                 || onLogoutCompleted == null || onClose == null || themeConfig == null) {
             throw new IllegalArgumentException("DashboardFrame dependencies are required.");
         }
@@ -87,6 +100,8 @@ public final class DashboardFrame extends JFrame {
         this.authController = authController;
         this.privateMessagingController = privateMessagingController;
         this.groupDiscussionController = groupDiscussionController;
+        this.internalEmailController = internalEmailController;
+        this.adminController = adminController;
         this.onLogoutCompleted = onLogoutCompleted;
         this.onClose = onClose;
         this.themeConfig = themeConfig;
@@ -159,6 +174,7 @@ public final class DashboardFrame extends JFrame {
         profileNavButton = createNavButton("◉   My profile", "profile");
         messagesNavButton = createNavButton("✉   Private messages", "messages");
         groupsNavButton = createNavButton("▣   Group discussions", "groups");
+        emailNavButton = createNavButton("✉   Internal email", "email");
         appearanceNavButton = createNavButton("◐   Appearance", "appearance");
         navigation.add(section);
         navigation.add(overviewNavButton);
@@ -169,6 +185,13 @@ public final class DashboardFrame extends JFrame {
         navigation.add(Box.createVerticalStrut(7));
         navigation.add(groupsNavButton);
         navigation.add(Box.createVerticalStrut(7));
+        navigation.add(emailNavButton);
+        navigation.add(Box.createVerticalStrut(7));
+        if (currentUser.getRole() == RoleName.ADMINISTRATOR) {
+            adminNavButton = createNavButton("⚙   Administration", "admin");
+            navigation.add(adminNavButton);
+            navigation.add(Box.createVerticalStrut(7));
+        }
         navigation.add(appearanceNavButton);
 
         JPanel bottom = new JPanel();
@@ -250,10 +273,15 @@ public final class DashboardFrame extends JFrame {
         heading.add(pageSubtitle);
         heading.add(Box.createVerticalStrut(20));
         profilePage.add(heading, BorderLayout.NORTH);
-        profilePage.add(buildProfileCard(), BorderLayout.CENTER);
+        profilePanel = new ProfilePanel(currentUser, userController, themeConfig, this::updateUser);
+        profilePage.add(profilePanel, BorderLayout.CENTER);
 
         pageHost.add(overview, "overview");
         pageHost.add(profilePage, "profile");
+        if (currentUser.getRole() == RoleName.ADMINISTRATOR) {
+            adminPanel = new AdminPanel(adminController, themeConfig);
+            pageHost.add(adminPanel, "admin");
+        }
 
         privateMessagesPanel = new PrivateMessagesPanel(
                 privateMessagingController, currentUser, themeConfig);
@@ -262,6 +290,15 @@ public final class DashboardFrame extends JFrame {
         groupDiscussionsPanel = new GroupDiscussionsPanel(
                 groupDiscussionController, currentUser, themeConfig);
         pageHost.add(groupDiscussionsPanel, "groups");
+
+        internalEmailPanel = new InternalEmailPanel(internalEmailController, currentUser,
+                themeConfig, count -> SwingUtilities.invokeLater(() -> {
+            if (emailNavButton != null) {
+                emailNavButton.setText(count > 0
+                        ? "✉   Internal email (" + count + ")" : "✉   Internal email");
+            }
+        }));
+        pageHost.add(internalEmailPanel, "email");
 
         showPage("overview");
         return pageHost;
@@ -273,6 +310,10 @@ public final class DashboardFrame extends JFrame {
         if ("groups".equals(page) && groupDiscussionsPanel != null) {
             groupDiscussionsPanel.refreshGroups();
         }
+        if ("email".equals(page) && internalEmailPanel != null) {
+            internalEmailPanel.refreshMailbox();
+        }
+        if ("admin".equals(page) && adminPanel != null) adminPanel.refreshUsers();
         updateNavigationStyles();
     }
 
@@ -282,6 +323,8 @@ public final class DashboardFrame extends JFrame {
         styleNavButton(profileNavButton, "profile".equals(activePage));
         styleNavButton(messagesNavButton, "messages".equals(activePage));
         styleNavButton(groupsNavButton, "groups".equals(activePage));
+        styleNavButton(emailNavButton, "email".equals(activePage));
+        if (adminNavButton != null) styleNavButton(adminNavButton, "admin".equals(activePage));
         styleNavButton(appearanceNavButton, false);
     }
 
@@ -494,6 +537,7 @@ public final class DashboardFrame extends JFrame {
     public void updateUser(User user) {
         if (user == null) return;
         currentUser = user;
+        if (profilePanel != null) profilePanel.updateUser(user);
         String fullName = safe(user.getFullName(), "Campus user");
         String role = formatRole(user.getRole().name());
 
@@ -565,6 +609,9 @@ public final class DashboardFrame extends JFrame {
         }
         if (privateMessagesPanel != null) privateMessagesPanel.applyTheme();
         if (groupDiscussionsPanel != null) groupDiscussionsPanel.refreshTheme();
+        if (internalEmailPanel != null) internalEmailPanel.applyTheme();
+        if (profilePanel != null) profilePanel.applyTheme();
+        if (adminPanel != null) adminPanel.applyTheme();
         repaint();
     }
 
