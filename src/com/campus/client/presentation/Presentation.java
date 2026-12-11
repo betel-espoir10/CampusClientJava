@@ -1,6 +1,8 @@
 package com.campus.client.presentation;
 
 import com.campus.client.controller.AuthController;
+import com.campus.client.controller.PrivateMessagingController;
+import com.campus.client.controller.GroupDiscussionController;
 import com.campus.client.controller.StudentRegistrationController;
 import com.campus.client.controller.UserController;
 import com.campus.client.core.AppContext;
@@ -12,6 +14,8 @@ import com.campus.client.presentation.frame.DashboardFrame;
 import com.campus.client.presentation.frame.LoginFrame;
 import com.campus.client.presentation.frame.RegistrationFrame;
 import com.campus.client.service.AuthService;
+import com.campus.client.service.PrivateMessagingService;
+import com.campus.client.service.GroupDiscussionService;
 import com.campus.client.service.StudentRegistrationService;
 import com.campus.client.service.UserService;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -31,6 +35,8 @@ public final class Presentation {
     private final AuthController authController;
     private final StudentRegistrationController registrationController;
     private final UserController userController;
+    private final PrivateMessagingController privateMessagingController;
+    private final GroupDiscussionController groupDiscussionController;
     private final AtomicBoolean shuttingDown = new AtomicBoolean(false);
 
     private LoginFrame loginFrame;
@@ -59,6 +65,12 @@ public final class Presentation {
 
         this.userController = new UserController(
                 new UserService(connection, context, mapper));
+
+        this.privateMessagingController = new PrivateMessagingController(
+                new PrivateMessagingService(connection, context, mapper));
+
+        this.groupDiscussionController = new GroupDiscussionController(
+                new GroupDiscussionService(connection, context, mapper));
     }
 
     // Opens the login screen immediately and establishes TLS in the background.
@@ -159,6 +171,8 @@ public final class Presentation {
                 user,
                 userController,
                 authController,
+                privateMessagingController,
+                groupDiscussionController,
                 this::onLogoutCompleted,
                 this::shutdown,
                 context.getThemeConfig());

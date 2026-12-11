@@ -3,6 +3,8 @@ package com.campus.client.presentation.frame;
 
 import com.campus.client.config.ThemeConfig;
 import com.campus.client.controller.AuthController;
+import com.campus.client.controller.PrivateMessagingController;
+import com.campus.client.controller.GroupDiscussionController;
 import com.campus.client.controller.UserController;
 import com.campus.client.model.User;
 import com.campus.client.presentation.UiTheme;
@@ -21,6 +23,8 @@ public final class DashboardFrame extends JFrame {
 
     private final UserController userController;
     private final AuthController authController;
+    private final PrivateMessagingController privateMessagingController;
+    private final GroupDiscussionController groupDiscussionController;
     private final BiConsumer<Boolean, Throwable> onLogoutCompleted;
     private final Runnable onClose;
     private final ThemeConfig themeConfig;
@@ -55,18 +59,25 @@ public final class DashboardFrame extends JFrame {
     private CardLayout pageLayout;
     private JButton overviewNavButton;
     private JButton profileNavButton;
+    private JButton messagesNavButton;
+    private JButton groupsNavButton;
     private JButton appearanceNavButton;
     private String activePage = "overview";
+    private PrivateMessagesPanel privateMessagesPanel;
+    private GroupDiscussionsPanel groupDiscussionsPanel;
 
     public DashboardFrame(User user,
                           UserController userController,
                           AuthController authController,
+                          PrivateMessagingController privateMessagingController,
+                          GroupDiscussionController groupDiscussionController,
                           BiConsumer<Boolean, Throwable> onLogoutCompleted,
                           Runnable onClose,
                           ThemeConfig themeConfig) {
         super("CampusConnect | Dashboard");
 
         if (user == null || userController == null || authController == null
+                || privateMessagingController == null || groupDiscussionController == null
                 || onLogoutCompleted == null || onClose == null || themeConfig == null) {
             throw new IllegalArgumentException("DashboardFrame dependencies are required.");
         }
@@ -74,6 +85,8 @@ public final class DashboardFrame extends JFrame {
         this.currentUser = user;
         this.userController = userController;
         this.authController = authController;
+        this.privateMessagingController = privateMessagingController;
+        this.groupDiscussionController = groupDiscussionController;
         this.onLogoutCompleted = onLogoutCompleted;
         this.onClose = onClose;
         this.themeConfig = themeConfig;
@@ -88,8 +101,8 @@ public final class DashboardFrame extends JFrame {
 
         buildInterface();
         updateUser(user);
-        setMinimumSize(new Dimension(820, 650));
-        setSize(1080, 760);
+        setMinimumSize(new Dimension(980, 680));
+        setSize(1180, 780);
         setLocationRelativeTo(null);
         applyTheme();
     }
@@ -144,11 +157,17 @@ public final class DashboardFrame extends JFrame {
 
         overviewNavButton = createNavButton("▦   Overview", "overview");
         profileNavButton = createNavButton("◉   My profile", "profile");
+        messagesNavButton = createNavButton("✉   Private messages", "messages");
+        groupsNavButton = createNavButton("▣   Group discussions", "groups");
         appearanceNavButton = createNavButton("◐   Appearance", "appearance");
         navigation.add(section);
         navigation.add(overviewNavButton);
         navigation.add(Box.createVerticalStrut(7));
         navigation.add(profileNavButton);
+        navigation.add(Box.createVerticalStrut(7));
+        navigation.add(messagesNavButton);
+        navigation.add(Box.createVerticalStrut(7));
+        navigation.add(groupsNavButton);
         navigation.add(Box.createVerticalStrut(7));
         navigation.add(appearanceNavButton);
 
@@ -235,6 +254,15 @@ public final class DashboardFrame extends JFrame {
 
         pageHost.add(overview, "overview");
         pageHost.add(profilePage, "profile");
+
+        privateMessagesPanel = new PrivateMessagesPanel(
+                privateMessagingController, currentUser, themeConfig);
+        pageHost.add(privateMessagesPanel, "messages");
+
+        groupDiscussionsPanel = new GroupDiscussionsPanel(
+                groupDiscussionController, currentUser, themeConfig);
+        pageHost.add(groupDiscussionsPanel, "groups");
+
         showPage("overview");
         return pageHost;
     }
@@ -242,6 +270,9 @@ public final class DashboardFrame extends JFrame {
     private void showPage(String page) {
         activePage = page;
         pageLayout.show(pageHost, page);
+        if ("groups".equals(page) && groupDiscussionsPanel != null) {
+            groupDiscussionsPanel.refreshGroups();
+        }
         updateNavigationStyles();
     }
 
@@ -249,6 +280,8 @@ public final class DashboardFrame extends JFrame {
         if (overviewNavButton == null) return;
         styleNavButton(overviewNavButton, "overview".equals(activePage));
         styleNavButton(profileNavButton, "profile".equals(activePage));
+        styleNavButton(messagesNavButton, "messages".equals(activePage));
+        styleNavButton(groupsNavButton, "groups".equals(activePage));
         styleNavButton(appearanceNavButton, false);
     }
 
@@ -530,6 +563,8 @@ public final class DashboardFrame extends JFrame {
             styleSidebarTree(sidebar);
             updateNavigationStyles();
         }
+        if (privateMessagesPanel != null) privateMessagesPanel.applyTheme();
+        if (groupDiscussionsPanel != null) groupDiscussionsPanel.refreshTheme();
         repaint();
     }
 
